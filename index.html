@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>JALVA | Adarsh VIP</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&family=Russo+One&display=swap');
+
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: rgba(30, 41, 59, 0.8);
+            --primary: #f59e0b;
+            --primary-glow: rgba(245, 158, 11, 0.5);
+            --text-light: #f8fafc;
+            --success: #10b981;
+            --danger: #ef4444;
+            --font-main: 'Poppins', sans-serif;
+            --font-game: 'Russo One', sans-serif;
+        }
+
+        body.devil-mode {
+            --bg-color: #450a0a;
+            --card-bg: rgba(127, 29, 29, 0.8);
+            --primary: #fb923c;
+            --primary-glow: rgba(239, 68, 68, 0.6);
+            background-image: radial-gradient(circle at top, #7f1d1d, #2a0000) !important;
+        }
+
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+        body {
+            background-color: var(--bg-color); color: var(--text-light);
+            font-family: var(--font-main); margin: 0; padding: 0;
+            display: flex; justify-content: center; align-items: center;
+            min-height: 100vh;
+            background-image: radial-gradient(circle at top, #1e293b, #0f172a);
+            transition: all 0.5s ease-in-out;
+        }
+
+        .mobile-container {
+            width: 100%; max-width: 420px; min-height: 100vh;
+            position: relative; display: flex; flex-direction: column;
+            padding: 20px; overflow: hidden;
+        }
+
+        /* --- Modals --- */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.85); backdrop-filter: blur(8px);
+            z-index: 100; display: none; justify-content: center; align-items: center;
+            padding: 20px;
+        }
+
+        .modal-card {
+            background: var(--card-bg); border-radius: 24px; padding: 30px;
+            text-align: center; width: 100%; border: 1px solid rgba(255,255,255,0.1);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            animation: slideUp 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes slideUp { from { transform: translateY(50px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+        .modal-title { font-family: var(--font-game); font-size: 24px; color: var(--primary); margin-bottom: 5px; letter-spacing: 1px;}
+        .user-highlight { font-family: var(--font-main); color: #fff; font-size: 16px; font-weight: 800; background: rgba(245, 158, 11, 0.2); padding: 5px 15px; border-radius: 20px; display: inline-block; margin-bottom: 15px; border: 1px solid var(--primary); }
+        
+        .game-btn {
+            background: linear-gradient(135deg, #f59e0b, #d97706); border: none;
+            color: #fff; font-family: var(--font-main); font-weight: 800;
+            font-size: 16px; padding: 15px; border-radius: 16px; width: 100%;
+            cursor: pointer; margin-top: 20px; text-transform: uppercase;
+            box-shadow: 0 4px 15px var(--primary-glow); transition: transform 0.2s;
+        }
+        .game-btn:active { transform: scale(0.95); }
+
+        /* --- Main App UI --- */
+        #app-content { display: none; flex-direction: column; height: 100%; animation: fadeIn 0.5s ease-in; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        .top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; }
+        .logo { font-family: var(--font-game); font-size: 24px; color: #fff; text-shadow: 0 2px 10px rgba(255,255,255,0.2); }
+        .logo span { color: var(--primary); }
+        
+        .user-badge {
+            background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255,255,255,0.2);
+            padding: 6px 15px; border-radius: 20px; font-size: 13px; font-weight: 600;
+            display: flex; align-items: center; gap: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        .devil-text { display: none; text-align: center; font-family: var(--font-game); color: #fb923c; font-size: 20px; letter-spacing: 2px; text-transform: uppercase; animation: pulse 1s infinite; margin-bottom: 10px; }
+        @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.8; transform: scale(1.05); } }
+
+        .game-card {
+            background: var(--card-bg); border-radius: 24px; padding: 25px;
+            border: 1px solid rgba(255,255,255,0.05); backdrop-filter: blur(10px);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3); margin-bottom: 20px;
+        }
+
+        .input-label { color: #94a3b8; font-size: 14px; font-weight: 600; margin-bottom: 10px; display: block; text-align: center; text-transform: uppercase; }
+        
+        .period-input {
+            width: 100%; background: rgba(0,0,0,0.4); border: 2px solid rgba(255,255,255,0.1);
+            color: #fff; font-family: var(--font-game); font-size: 32px; text-align: center;
+            padding: 15px; border-radius: 16px; outline: none; transition: 0.3s; margin-bottom: 20px;
+        }
+        .period-input:focus { border-color: var(--primary); box-shadow: 0 0 15px var(--primary-glow); }
+
+        .spinner {
+            display: none; width: 50px; height: 50px; border: 5px solid rgba(255,255,255,0.1);
+            border-top: 5px solid var(--primary); border-radius: 50%;
+            animation: spin 1s linear infinite; margin: 20px auto;
+        }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+        #result-display { display: none; text-align: center; padding: 20px 0; animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        @keyframes popIn { 0% { transform: scale(0.5); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+        
+        .result-number { font-family: var(--font-game); font-size: 48px; margin: 0; line-height: 1; color: #fff; }
+        .result-tag { display: inline-block; padding: 8px 30px; font-family: var(--font-game); font-size: 24px; border-radius: 12px; margin-top: 15px; text-transform: uppercase; color: #fff;}
+        
+        .is-big { background: linear-gradient(135deg, #10b981, #059669); box-shadow: 0 5px 15px rgba(16, 185, 129, 0.4); }
+        .is-small { background: linear-gradient(135deg, #ef4444, #dc2626); box-shadow: 0 5px 15px rgba(239, 68, 68, 0.4); }
+
+        #feedback-ui { display: none; text-align: center; animation: fadeIn 0.5s; }
+        .feedback-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 15px; }
+        .btn-win { background: rgba(16, 185, 129, 0.1); border: 2px solid var(--success); color: var(--success); padding: 12px; border-radius: 12px; font-weight: 800; cursor: pointer; transition: 0.2s; }
+        .btn-win:active { background: var(--success); color: #fff; }
+        .btn-loss { background: rgba(239, 68, 68, 0.1); border: 2px solid var(--danger); color: var(--danger); padding: 12px; border-radius: 12px; font-weight: 800; cursor: pointer; transition: 0.2s; }
+        .btn-loss:active { background: var(--danger); color: #fff; }
+
+    </style>
+</head>
+<body>
+
+    <div class="mobile-container">
+        
+        <div id="gateway" class="modal-overlay" style="display: flex;">
+            <div class="modal-card">
+                <div class="modal-title">VIP LOBBY</div>
+                <div class="user-highlight">👤 Welcome, Adarsh Kumar</div>
+                <p style="color: #94a3b8; font-size: 14px; margin-bottom: 20px;">Follow the system admin to unlock Premium Game Predictions.</p>
+                <button class="game-btn" onclick="unlockGame()">Unlock Access</button>
+            </div>
+        </div>
+
+        <div id="market-warning" class="modal-overlay">
+            <div class="modal-card" style="border-color: var(--danger); box-shadow: 0 10px 40px rgba(239, 68, 68, 0.3);">
+                <div class="modal-title" style="color: var(--danger); font-size: 28px;">MARKET DOWN ⚠️</div>
+                <p style="color: #cbd5e1; font-size: 15px; margin: 15px 0;">Continuous bad trends detected. The server is highly volatile right now.</p>
+                <p style="color: #94a3b8; font-size: 12px;">Take a break, Adarsh. Refresh the app after some time to play safe.</p>
+            </div>
+        </div>
+
+        <div id="app-content">
+            <div class="top-bar">
+                <div class="logo">JALVA<span>.PRO</span></div>
+                <div class="user-badge">
+                    <span style="color: #f59e0b;">★</span> ADARSH KUMAR
+                </div>
+            </div>
+
+            <div class="devil-text" id="devil-title">🔥 ADARSH'S DEVIL STREAK 🔥</div>
+
+            <div class="game-card">
+                <div id="input-section">
+                    <label class="input-label">Enter Period Number</label>
+                    <input type="number" id="period-input" class="period-input" placeholder="e.g. 2024" inputmode="numeric">
+                    <button class="game-btn" onclick="startPrediction()">Predict Now</button>
+                </div>
+
+                <div class="spinner" id="loading-spinner"></div>
+
+                <div id="result-display">
+                    <p class="input-label" style="margin-bottom: 5px;">Calculated Digit</p>
+                    <h1 class="result-number" id="final-num">0</h1>
+                    <div class="result-tag" id="final-tag">---</div>
+                </div>
+
+                <div id="feedback-ui">
+                    <p class="input-label" style="margin-top: 20px;">Was the prediction correct?</p>
+                    <div class="feedback-grid">
+                        <button class="btn-win" onclick="handleFeedback(true)">✓ WON</button>
+                        <button class="btn-loss" onclick="handleFeedback(false)">✕ LOST</button>
+                    </div>
+                </div>
+            </div>
+            
+            <p style="text-align: center; color: #64748b; font-size: 12px; margin-top: auto;">System managed by Adarsh Kumar | Max 3 predictions per session.</p>
+        </div>
+
+    </div>
+
+    <script>
+        let predictionCount = 0;
+        let consecutiveWins = 0;
+        let consecutiveLosses = 0;
+
+        function unlockGame() {
+            window.open("https://www.instagram.com/adarshrajput1078", "_blank");
+            setTimeout(() => {
+                document.getElementById('gateway').style.display = 'none';
+                document.getElementById('app-content').style.display = 'flex';
+            }, 800);
+        }
+
+        function startPrediction() {
+            const period = document.getElementById('period-input').value;
+            if(!period) { alert("Please enter the period number!"); return; }
+
+            if(predictionCount >= 3 && !document.body.classList.contains('devil-mode')) {
+                document.querySelector('#gateway .modal-title').innerText = "SESSION EXPIRED";
+                document.querySelector('#gateway p').innerText = "Re-verify Instagram to continue predicting.";
+                document.getElementById('app-content').style.display = 'none';
+                document.getElementById('gateway').style.display = 'flex';
+                predictionCount = 0;
+                return;
+            }
+
+            document.getElementById('input-section').style.display = "none";
+            document.getElementById('loading-spinner').style.display = "block";
+
+            setTimeout(() => {
+                document.getElementById('loading-spinner').style.display = "none";
+                calculateAndShow(period);
+            }, 1500);
+        }
+
+        function calculateAndShow(val) {
+            let sum = 0;
+            let str = val.toString();
+            for(let i=0; i<str.length; i++) sum += parseInt(str[i]);
+            while(sum >= 10) {
+                let temp = sum.toString();
+                sum = 0;
+                for(let i=0; i<temp.length; i++) sum += parseInt(temp[i]);
+            }
+
+            document.getElementById('result-display').style.display = "block";
+            document.getElementById('final-num').innerText = sum;
+            
+            const tagEl = document.getElementById('final-tag');
+            const bigs = [1,3,5,7,9];
+            
+            if(bigs.includes(sum)) {
+                tagEl.innerText = "BIG";
+                tagEl.className = "result-tag is-big";
+            } else {
+                tagEl.innerText = "SMALL";
+                tagEl.className = "result-tag is-small";
+            }
+
+            predictionCount++;
+            
+            setTimeout(() => {
+                document.getElementById('feedback-ui').style.display = "block";
+            }, 1000);
+        }
+
+        function handleFeedback(isWin) {
+            if(isWin) {
+                consecutiveWins++;
+                consecutiveLosses = 0;
+                
+                if(consecutiveWins >= 3) {
+                    document.body.classList.add('devil-mode');
+                    document.getElementById('devil-title').style.display = "block";
+                }
+            } else {
+                consecutiveLosses++;
+                consecutiveWins = 0;
+                
+                document.body.classList.remove('devil-mode');
+                document.getElementById('devil-title').style.display = "none";
+
+                if(consecutiveLosses >= 5) {
+                    document.getElementById('app-content').style.display = "none";
+                    document.getElementById('market-warning').style.display = "flex";
+                    return;
+                }
+            }
+
+            document.getElementById('result-display').style.display = "none";
+            document.getElementById('feedback-ui').style.display = "none";
+            document.getElementById('input-section').style.display = "block";
+            document.getElementById('period-input').value = "";
+        }
+    </script>
+</body>
+</html>
